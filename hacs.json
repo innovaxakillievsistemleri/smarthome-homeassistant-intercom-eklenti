@@ -1,5 +1,5 @@
 {
-  "name": "Innovax İnterkom",
-  "render_readme": true,
-  "homeassistant": "2025.2.0"
+  "name": "Innovax SmartHome Intercom",
+  "homeassistant": "2025.2.0",
+  "render_readme": true
 }

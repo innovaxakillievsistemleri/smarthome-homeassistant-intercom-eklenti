@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Innovax SmartHome Intercom",
+        "description": "Select the brand of your door station.",
+        "data": {
+          "brand": "Brand"
+        }
+      },
+      "device": {
+        "title": "Add {brand} device",
+        "description": "Enter the device details. The connection is tested before saving.",
+        "data": {
+          "host": "Address (IP)",
+          "username": "Username",
+          "password": "Password",
+          "rtsp_url": "RTSP URL (main stream)",
+          "rtsp_sub_url": "RTSP URL (sub stream, optional)",
+          "unlock_url": "Door unlock URL (HTTP, optional)",
+          "unlock_method": "Unlock request method"
+        },
+        "data_description": {
+          "host": "Local IP address of the door station, e.g. 192.168.1.50",
+          "rtsp_url": "Leave empty for DNAKE: rtsp://user:pass@IP:8554/ch01 is used automatically. Enable Advanced > Video > Video Stream on the device.",
+          "unlock_url": "URL that triggers the door relay. Leave empty for DNAKE: the device's own CGI command is used (enable Access > Access Control > Open Relay via HTTP on the device).",
+          "password": "Web interface password of the device (DNAKE factory default: 123456).",
+          "username": "Web interface username of the device (DNAKE: admin)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the device. Check the address and that it is powered on.",
+      "invalid_auth": "Invalid username or password.",
+      "wrong_brand": "The device at this address does not look like the selected brand.",
+      "unknown": "Unexpected error; check the logs."
+    },
+    "abort": {
+      "already_configured": "This device is already configured. Its address was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Device settings",
+        "data": {
+          "username": "Username",
+          "password": "Password",
+          "rtsp_url": "RTSP URL (main stream)",
+          "rtsp_sub_url": "RTSP URL (sub stream, optional)",
+          "unlock_url": "Door unlock URL (HTTP, optional)",
+          "unlock_method": "Unlock request method"
+        },
+        "data_description": {
+          "rtsp_url": "Leave empty for DNAKE: rtsp://user:pass@IP:8554/ch01 is used automatically. Enable Advanced > Video > Video Stream on the device.",
+          "unlock_url": "URL that triggers the door relay. Leave empty for DNAKE: the device's own CGI command is used (enable Access > Access Control > Open Relay via HTTP on the device).",
+          "password": "Web interface password of the device (DNAKE factory default: 123456).",
+          "username": "Web interface username of the device (DNAKE: admin)."
+        },
+        "description": "Addresses to enter in the device's event settings (DNAKE: Advanced > HTTP Event):\n\n{urls}"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "unlock": {
+        "name": "Open door"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Doorbell",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Ring"
+            }
+          }
+        }
+      },
+      "activity": {
+        "name": "Activity",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "call_start": "Call started",
+              "hang_up": "Call ended",
+              "card_valid": "Valid card read",
+              "card_invalid": "Invalid card read",
+              "qr_code": "QR code read",
+              "motion": "Motion detected"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "relay1": {
+        "name": "Door relay"
+      },
+      "input1": {
+        "name": "Input 1"
+      },
+      "input2": {
+        "name": "Input 2"
+      }
+    }
+  },
+  "exceptions": {
+    "unlock_not_configured": {
+      "message": "Door unlock is not configured for this device. Set the unlock URL in the options."
+    },
+    "unlock_failed": {
+      "message": "Could not open the door: {error}"
+    }
+  }
+}

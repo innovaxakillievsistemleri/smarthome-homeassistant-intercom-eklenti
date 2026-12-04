@@ -1,0 +1,20 @@
+{
+  "domain": "innovax_intercom",
+  "name": "Innovax SmartHome Intercom",
+  "after_dependencies": [
+    "stream"
+  ],
+  "codeowners": ["@innovaxakillievsistemleri"],
+  "config_flow": true,
+  "dependencies": [
+    "ffmpeg",
+    "http",
+    "webhook"
+  ],
+  "documentation": "https://github.com/innovaxakillievsistemleri/smarthome-homeassistant-intercom-eklenti",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/innovaxakillievsistemleri/smarthome-homeassistant-intercom-eklenti/issues",
+  "requirements": [],
+  "version": "0.2.1"
+}

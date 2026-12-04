@@ -1,0 +1,117 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Innovax SmartHome Intercom",
+        "description": "Kapı ünitenizin markasını seçin.",
+        "data": {
+          "brand": "Marka"
+        }
+      },
+      "device": {
+        "title": "{brand} cihazı ekle",
+        "description": "Cihazın bilgilerini girin. Bağlantı kaydetmeden önce denenir.",
+        "data": {
+          "host": "Adres (IP)",
+          "username": "Kullanıcı adı",
+          "password": "Şifre",
+          "rtsp_url": "RTSP adresi (ana akış)",
+          "rtsp_sub_url": "RTSP adresi (alt akış, isteğe bağlı)",
+          "unlock_url": "Kapı açma adresi (HTTP, isteğe bağlı)",
+          "unlock_method": "Kapı açma isteği yöntemi"
+        },
+        "data_description": {
+          "host": "Kapı ünitesinin yerel IP adresi, örn. 192.168.1.50",
+          "rtsp_url": "DNAKE'te boş bırakın: rtsp://kullanıcı:şifre@IP:8554/ch01 otomatik kullanılır. Cihazda Advanced > Video > Video Stream açık olmalı.",
+          "unlock_url": "Kapı rölesini tetikleyen adres. DNAKE'te boş bırakın: cihazın kendi CGI komutu kullanılır (cihazda Access > Access Control > Open Relay via HTTP açık olmalı).",
+          "password": "Cihazın web arayüzü şifresi (DNAKE fabrika ayarı: 123456).",
+          "username": "Cihazın web arayüzü kullanıcı adı (DNAKE: admin)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cihaza ulaşılamadı. Adresi ve cihazın açık olduğunu kontrol edin.",
+      "invalid_auth": "Kullanıcı adı ya da şifre hatalı.",
+      "wrong_brand": "Bu adresteki cihaz seçilen markaya ait görünmüyor.",
+      "unknown": "Beklenmeyen bir hata oluştu; günlüklere bakın."
+    },
+    "abort": {
+      "already_configured": "Bu cihaz zaten ekli. Adresi güncellendi."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cihaz ayarları",
+        "data": {
+          "username": "Kullanıcı adı",
+          "password": "Şifre",
+          "rtsp_url": "RTSP adresi (ana akış)",
+          "rtsp_sub_url": "RTSP adresi (alt akış, isteğe bağlı)",
+          "unlock_url": "Kapı açma adresi (HTTP, isteğe bağlı)",
+          "unlock_method": "Kapı açma isteği yöntemi"
+        },
+        "data_description": {
+          "rtsp_url": "DNAKE'te boş bırakın: rtsp://kullanıcı:şifre@IP:8554/ch01 otomatik kullanılır. Cihazda Advanced > Video > Video Stream açık olmalı.",
+          "unlock_url": "Kapı rölesini tetikleyen adres. DNAKE'te boş bırakın: cihazın kendi CGI komutu kullanılır (cihazda Access > Access Control > Open Relay via HTTP açık olmalı).",
+          "password": "Cihazın web arayüzü şifresi (DNAKE fabrika ayarı: 123456).",
+          "username": "Cihazın web arayüzü kullanıcı adı (DNAKE: admin)."
+        },
+        "description": "Cihazın olay ayarlarına (DNAKE: Advanced > HTTP Event) yazılacak adresler:\n\n{urls}"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "unlock": {
+        "name": "Kapıyı aç"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Zil",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Zil çaldı"
+            }
+          }
+        }
+      },
+      "activity": {
+        "name": "Olaylar",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "call_start": "Arama başladı",
+              "hang_up": "Arama bitti",
+              "card_valid": "Geçerli kart okundu",
+              "card_invalid": "Geçersiz kart okundu",
+              "qr_code": "QR kod okundu",
+              "motion": "Hareket algılandı"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "relay1": {
+        "name": "Kapı rölesi"
+      },
+      "input1": {
+        "name": "Giriş 1"
+      },
+      "input2": {
+        "name": "Giriş 2"
+      }
+    }
+  },
+  "exceptions": {
+    "unlock_not_configured": {
+      "message": "Bu cihaz için kapı açma tanımlı değil. Seçeneklerden kapı açma adresini girin."
+    },
+    "unlock_failed": {
+      "message": "Kapı açılamadı: {error}"
+    }
+  }
+}
