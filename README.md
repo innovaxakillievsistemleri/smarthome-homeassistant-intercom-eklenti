@@ -77,6 +77,10 @@ innovax_intercom:
 3. Sınıfı `drivers/__init__.py` içindeki `DRIVERS` listesine ekleyin.
 4. `tests/` altına sahte oturumla testlerini yazın (`pytest -q tests`, Home Assistant kurulumu gerekmez).
 
+## Lisans
+
+Apache License 2.0. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+
 ---
 
 *Vendor-neutral video intercom integration for Home Assistant. Camera, door unlock and device events need no Asterisk or external SIP server; the optional panel SIP bridge is used only with Asterisk and sip_core. Development release; see the plan for the roadmap.*
