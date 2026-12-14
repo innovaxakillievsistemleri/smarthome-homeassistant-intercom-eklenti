@@ -57,7 +57,7 @@
           "password": "Cihazın web arayüzü şifresi (DNAKE fabrika ayarı: 123456).",
           "username": "Cihazın web arayüzü kullanıcı adı (DNAKE: admin)."
         },
-        "description": "Cihazın olay ayarlarına (DNAKE: Advanced > HTTP Event) yazılacak adresler:\n\n{urls}"
+        "description": "Cihazın olay ayarlarına (DNAKE: Advanced > HTTP Event) yazılacak adresler:\n\n{urls}\n\nCihazda bu sayfa yoksa olayları innovax_intercom.trigger_event eylemiyle iletin."
       }
     }
   },
@@ -112,6 +112,35 @@
     },
     "unlock_failed": {
       "message": "Kapı açılamadı: {error}"
+    },
+    "entry_not_found": {
+      "message": "Innovax interkom kaydı bulunamadı."
+    },
+    "entry_not_loaded": {
+      "message": "İnterkom yüklü değil (çevrimdışı olabilir)."
+    },
+    "unknown_event": {
+      "message": "Bilinmeyen olay {event}. Geçerli olaylar: {events}"
+    }
+  },
+  "services": {
+    "trigger_event": {
+      "name": "Cihaz olayını tetikle",
+      "description": "Bir cihaz olayını (ör. zil) cihaz göndermiş gibi tetikler. Cihaz HTTP olayı gönderemiyorsa kullanın; ör. zil SIP üzerinden (Asterisk / ha-sip) algılandığında.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Cihaz",
+          "description": "İnterkom kaydı."
+        },
+        "event": {
+          "name": "Olay",
+          "description": "Olay anahtarı: ring, call_start, hang_up, relay1_open, motion, ..."
+        }
+      }
+    },
+    "rotate_sip_key": {
+      "name": "SIP köprüsü anahtarını yenile",
+      "description": "SIP köprüsü için yeni anahtar üretir. Eski panel adreslerinin hepsi geçersiz olur; açık paneller bir dakika içinde yeni adresi kendileri alır."
     }
   }
 }

@@ -30,3 +30,14 @@ BUS_EVENT = f"{DOMAIN}_event"
 PING_INTERVAL = 30
 # Ağ işlemleri için zaman aşımı (saniye)
 NETWORK_TIMEOUT = 5
+
+# SIP köprüsü (sip_core paneli <-> Asterisk), bkz. sip_bridge.py
+CONF_SIP_BRIDGE = "sip_bridge"
+CONF_ASTERISK_WS_URL = "asterisk_ws_url"
+# Asterisk eklentisi, HA OS'ta host ağındadır; Supervisor ağından ağ geçidiyle erişilir
+DEFAULT_ASTERISK_WS_URL = "ws://172.30.32.1:8088/ws"
+SIP_WS_PATH = "/api/innovax_intercom/sip_ws"
+SIP_STATIC_PATH = "/innovax_intercom_files"
+SIP_JS_URL = f"{SIP_STATIC_PATH}/innovax_sip.js"
+# JS değiştiğinde artırın: tarayıcı önbelleğini aşar
+SIP_JS_VERSION = "0.3.0"
