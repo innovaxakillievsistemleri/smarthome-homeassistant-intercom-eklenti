@@ -30,7 +30,14 @@ def event_urls(hass: HomeAssistant, entry: IntercomConfigEntry) -> dict[str, str
         # Cihaz yerel ağda olduğu için iç adres tercih edilir
         base = get_url(hass, allow_external=False, allow_cloud=False)
     except NoURLAvailableError:
-        base = get_url(hass)
+        # İç adres tanımlı değil. Dış adres (bulut, Cloudflare) işe yaramaz: webhook
+        # yalnız yerel ağdan kabul edilir. HA'nın yerel IP'si ve portu kullanılır.
+        api = hass.config.api
+        if api is not None and api.local_ip:
+            scheme = "https" if api.use_ssl else "http"
+            base = f"{scheme}://{api.local_ip}:{api.port}"
+        else:
+            base = get_url(hass)
     path = webhook.async_generate_path(entry.data[CONF_WEBHOOK_ID])
     return {
         device_name: build_event_url(base, path, key)
@@ -40,6 +47,20 @@ def event_urls(hass: HomeAssistant, entry: IntercomConfigEntry) -> dict[str, str
 
 def format_urls(urls: dict[str, str]) -> str:
     return "\n".join(f"- **{name}**: `{url}`" for name, url in urls.items())
+
+
+@callback
+def async_fire_event(hass: HomeAssistant, entry: IntercomConfigEntry, event: str) -> None:
+    """Olayı cihazın entity'lerine ve HA olay yoluna dağıtır.
+
+    Kaynak webhook (cihazın HTTP Event'i) ya da trigger_event servisi olabilir
+    (ör. zil SIP üzerinden algılandığında: Asterisk/ha-sip otomasyonu).
+    """
+    async_dispatcher_send(hass, f"{SIGNAL_EVENT}_{entry.entry_id}", event)
+    hass.bus.async_fire(
+        BUS_EVENT,
+        {"entry_id": entry.entry_id, "device": entry.title, "event": event},
+    )
 
 
 @callback
@@ -58,11 +79,7 @@ def async_register(hass: HomeAssistant, entry: IntercomConfigEntry) -> None:
             )
             return web.Response(status=400, text="unknown event")
         _LOGGER.debug("%s: olay %s", entry.title, event)
-        async_dispatcher_send(hass, f"{SIGNAL_EVENT}_{entry.entry_id}", event)
-        hass.bus.async_fire(
-            BUS_EVENT,
-            {"entry_id": entry.entry_id, "device": entry.title, "event": event},
-        )
+        async_fire_event(hass, entry, event)
         return web.Response(status=200, text="ok")
 
     webhook.async_register(

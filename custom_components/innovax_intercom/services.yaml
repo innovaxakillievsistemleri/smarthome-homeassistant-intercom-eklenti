@@ -1,0 +1,14 @@
+trigger_event:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: innovax_intercom
+    event:
+      required: false
+      default: ring
+      example: ring
+      selector:
+        text:
+rotate_sip_key:

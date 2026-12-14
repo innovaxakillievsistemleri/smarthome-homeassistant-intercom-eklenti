@@ -2,7 +2,7 @@
 
 Home Assistant için markadan bağımsız görüntülü interkom entegrasyonu. Asterisk, ha-sip ya da ayrı bir SIP sunucusu gerektirmez.
 
-> **Durum: 0.2.1 (geliştirme sürümü).** Marka seçimli kurulum, kamera, kapı açma, zil ve cihaz olayları (webhook ile) çalışıyor. Panel popup kartı (0.3) ve iki yönlü konuşma (0.4) sonraki sürümlerde gelecek.
+> **Durum: 0.3.0 (geliştirme sürümü).** Marka seçimli kurulum, kamera, kapı açma, zil ve cihaz olayları (webhook ile) çalışıyor. Panel SIP köprüsü 0.3 ile geldi. Panel popup kartı (0.4) ve iki yönlü konuşma (0.5) sonraki sürümlerde gelecek.
 
 ## Desteklenen markalar
 
@@ -40,6 +40,21 @@ Plandaki diğer markalar: Akuvox, Hikvision, Dahua, 2N, Fanvil; ayrıca HA'da za
 | Bağlantı (tanılama) | Cihaz çevrimiçi mi |
 
 Otomasyonlarda `innovax_intercom_event` olayını da tetikleyici olarak kullanabilirsiniz (`event` alanı: `ring`, `relay1_open`, `motion` vb.).
+
+## sip_core panelleri için SIP köprüsü
+
+Evde sip_core ve Asterisk eklentisiyle çalışan paneller (tablet, telefon) varsa, entegrasyon bunları Asterisk'e kendi köprüsüyle bağlar. Ayar gerekmez.
+
+- Paneller `/api/innovax_intercom/sip_ws` adresine kullanıcıya özel bir anahtarla bağlanır. Anahtar Home Assistant yeniden başlasa da güncellense de değişmez, zil yeniden başlatmadan sonra kendiliğinden çalışmaya devam eder.
+- `innovax_sip.js` her sayfaya otomatik yüklenir. sip_core'a yama ya da Lovelace kaynağı eklemek gerekmez. Yönetici olmayan panel kullanıcılarında da çalışır.
+- Anahtarı yenilemek için: **Geliştirici araçları → Eylemler → `innovax_intercom.rotate_sip_key`**.
+- Köprüyü kapatmak ya da Asterisk adresini değiştirmek için `configuration.yaml`:
+
+```yaml
+innovax_intercom:
+  sip_bridge: true
+  asterisk_ws_url: ws://172.30.32.1:8088/ws
+```
 
 ## Yeni marka eklemek (geliştiriciler için)
 

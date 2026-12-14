@@ -4,17 +4,21 @@
   "after_dependencies": [
     "stream"
   ],
-  "codeowners": ["@innovaxakillievsistemleri"],
+  "codeowners": [
+    "@innovaxakillievsistemleri"
+  ],
   "config_flow": true,
   "dependencies": [
     "ffmpeg",
+    "frontend",
     "http",
-    "webhook"
+    "webhook",
+    "websocket_api"
   ],
   "documentation": "https://github.com/innovaxakillievsistemleri/smarthome-homeassistant-intercom-eklenti",
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/innovaxakillievsistemleri/smarthome-homeassistant-intercom-eklenti/issues",
   "requirements": [],
-  "version": "0.2.1"
+  "version": "0.3.0"
 }

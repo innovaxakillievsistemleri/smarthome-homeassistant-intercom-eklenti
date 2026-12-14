@@ -1,5 +1,17 @@
 # Değişiklikler
 
+## 0.3.0 (geliştirme)
+
+- **SIP köprüsü (sip_core panelleri için):** Tabletler ve telefonlar Asterisk'e `/api/innovax_intercom/sip_ws` üzerinden bağlanır. Erişim anahtarı kullanıcıya özeldir ve diskte saklanan sırla imzalanır. Home Assistant yeniden başlasa ya da güncellense de geçerli kalır. Önceden HA'nın imzalı yolu kullanılıyordu; her açılışta geçersiz kalıyordu ve zil, panel yenilenene kadar çalmıyordu.
+- Tarayıcı modülü `innovax_sip.js` her sayfaya otomatik yüklenir, elle kaynak eklemek gerekmez. sip_core'un bağlantı adresini köprüye çevirir. Bağlantı bir dakika kopuk kalırsa yeni adres alır. sip_core yüklü değilse hiçbir şey yapmaz. Yönetici olmayan kullanıcılarda da çalışır, sip_core'a yama gerekmez.
+- Geçersiz anahtarla gelen istekler HA'nın hatalı giriş kaydına işlenir (bildirim ve `ip_ban` kuralları).
+- Yeni servis `innovax_intercom.rotate_sip_key` (yalnız yönetici): anahtarı yeniler. Açık paneller yeni adresi kendileri alır.
+- Olay adresleri: HA'da iç adres (internal URL) tanımlı değilse artık dış adres değil, HA'nın yerel IP'si ve portu gösterilir. Webhook'lar yalnız yerel ağdan kabul edildiği için dış adres çalışmıyordu. HA önünde bir proxy varsa (ör. NGINX, port 80) **Ayarlar → Sistem → Ağ** altında yerel adresi tanımlayın.
+- Yeni servis `innovax_intercom.trigger_event`: cihaz olayını (ör. `ring`) elle tetikler. Cihaz yazılımında HTTP Event yoksa (bazı DNAKE C112 sürümleri) zil SIP üzerinden algılanır (Asterisk/ha-sip) ve bir otomasyon bu servisle Innovax entity'lerine iletir.
+- sip_core arama ekranı başlıkları Türkçe (HA dili Türkçe ise): "Ana Kapı arıyor", "… aranıyor", "… ile görüşülüyor", "Aktif arama yok".
+- `innovax_sip.js` adresine dosya özeti eklenir; güncellemeden sonra tarayıcı önbelleği kendiliğinden yenilenir.
+- İsteğe bağlı YAML: `innovax_intercom: {sip_bridge: false}` köprüyü kapatır. `asterisk_ws_url` Asterisk adresini değiştirir (varsayılan `ws://172.30.32.1:8088/ws`).
+
 ## 0.2.1 (geliştirme)
 
 - DNAKE: kapı açma artık elle adres girmeden çalışır. DNAKE destek makalesindeki CGI komutu kullanılır: `/cgi-bin/webapi.cgi?api=unlock&index=<röle-1>&username=...&password=<MD5>`. Cihazda **Open Relay via HTTP** açık olmalı.

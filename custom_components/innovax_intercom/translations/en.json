@@ -112,6 +112,35 @@
     },
     "unlock_failed": {
       "message": "Could not open the door: {error}"
+    },
+    "entry_not_found": {
+      "message": "Innovax intercom entry not found."
+    },
+    "entry_not_loaded": {
+      "message": "The intercom is not loaded (offline?)."
+    },
+    "unknown_event": {
+      "message": "Unknown event {event}. Known: {events}"
+    }
+  },
+  "services": {
+    "trigger_event": {
+      "name": "Trigger device event",
+      "description": "Fires a device event (for example the doorbell) as if the device had sent it. Use it when the device cannot send HTTP events, for example when the ring is detected over SIP (Asterisk / ha-sip).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Device",
+          "description": "The intercom entry."
+        },
+        "event": {
+          "name": "Event",
+          "description": "Event key: ring, call_start, hang_up, relay1_open, motion, ..."
+        }
+      }
+    },
+    "rotate_sip_key": {
+      "name": "Rotate SIP bridge key",
+      "description": "Creates a new key for the SIP bridge. All old panel addresses stop working; open panels fetch a new address within a minute."
     }
   }
 }
