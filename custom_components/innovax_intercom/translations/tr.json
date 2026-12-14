@@ -57,7 +57,7 @@
           "password": "Cihazın web arayüzü şifresi (DNAKE fabrika ayarı: 123456).",
           "username": "Cihazın web arayüzü kullanıcı adı (DNAKE: admin)."
         },
-        "description": "Cihazın olay ayarlarına (DNAKE: Advanced > HTTP Event) yazılacak adresler:\n\n{urls}"
+        "description": "Cihazın olay ayarlarına (DNAKE: Advanced > HTTP Event) yazılacak adresler:\n\n{urls}\n\nCihazda bu sayfa yoksa olayları innovax_intercom.trigger_event eylemiyle iletin."
       }
     }
   },

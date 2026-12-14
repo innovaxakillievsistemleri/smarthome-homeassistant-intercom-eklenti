@@ -10,6 +10,7 @@
 - Yeni servis `innovax_intercom.trigger_event`: cihaz olayını (ör. `ring`) elle tetikler. Cihaz yazılımında HTTP Event yoksa (bazı DNAKE C112 sürümleri) zil SIP üzerinden algılanır (Asterisk/ha-sip) ve bir otomasyon bu servisle Innovax entity'lerine iletir.
 - sip_core arama ekranı başlıkları Türkçe (HA dili Türkçe ise): "Ana Kapı arıyor", "… aranıyor", "… ile görüşülüyor", "Aktif arama yok".
 - `innovax_sip.js` adresine dosya özeti eklenir; güncellemeden sonra tarayıcı önbelleği kendiliğinden yenilenir.
+- Belgeler: HTTP Event olmayan cihazlar için `trigger_event` örneği; Asterisk'in yalnızca panel köprüsü için gerektiği netleştirildi.
 - İsteğe bağlı YAML: `innovax_intercom: {sip_bridge: false}` köprüyü kapatır. `asterisk_ws_url` Asterisk adresini değiştirir (varsayılan `ws://172.30.32.1:8088/ws`).
 
 ## 0.2.1 (geliştirme)

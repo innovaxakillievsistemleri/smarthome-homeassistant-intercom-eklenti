@@ -57,7 +57,7 @@
           "password": "Web interface password of the device (DNAKE factory default: 123456).",
           "username": "Web interface username of the device (DNAKE: admin)."
         },
-        "description": "Addresses to enter in the device's event settings (DNAKE: Advanced > HTTP Event):\n\n{urls}"
+        "description": "Addresses to enter in the device's event settings (DNAKE: Advanced > HTTP Event):\n\n{urls}\n\nIf the device has no such page, send events with the innovax_intercom.trigger_event action instead."
       }
     }
   },

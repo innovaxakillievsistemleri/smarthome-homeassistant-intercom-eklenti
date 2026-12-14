@@ -109,7 +109,9 @@ def async_notify_urls_once(hass: HomeAssistant, entry: IntercomConfigEntry) -> N
             "bu adreslerle gelir. Cihazın web arayüzünde olay ayarları sayfasını "
             "açın (DNAKE: Advanced > HTTP Event), özelliği etkinleştirin ve her "
             "satırın Action URL alanına karşısındaki adresi yazın. En azından zil "
-            "satırını doldurun.\n\n"
+            "satırını doldurun. Cihazda bu sayfa yoksa zili "
+            "`innovax_intercom.trigger_event` eylemiyle iletin (README: HTTP Event "
+            "olmayan cihazlar).\n\n"
             f"{format_urls(urls)}\n\n"
             "Bu liste her zaman entegrasyonun **Yapılandır** ekranında da görünür."
         ),
